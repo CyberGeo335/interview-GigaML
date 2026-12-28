@@ -108,10 +108,10 @@ class Block(nn.Module):
         self.ln_2 = nn.LayerNorm(CFG.N_EMBED)
 
     def forward(self, x):
-        #x = x + self.vmhsa(self.ln_1(x))
-        #x = x + self.ffwd(self.ln_2(x))
-        x = self.vmhsa(self.ln_1(x))
-        x = self.ffwd(self.ln_2(x))
+        x = x + self.vmhsa(self.ln_1(x))
+        x = x + self.ffwd(self.ln_2(x))
+        # x = self.vmhsa(self.ln_1(x))
+        # x = self.ffwd(self.ln_2(x))
         return x
 
 
