@@ -27,7 +27,7 @@ torch.manual_seed(1337)
 run_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 writer = SummaryWriter(
     #log_dir=f"runs/BigramModelV9_without_ResNetConnections/{run_name}",
-    log_dir=f"runs/BigramModelV10_swiglu/{run_name}",
+    log_dir=f"runs/BigramModelV10_swiglu_Dropout_03_weight_decay_01/{run_name}",
     flush_secs=10
 )
 
@@ -92,6 +92,7 @@ model = BigramModelV10_swiglu(vocab_size).to(CFG.DEVICE)
 optimizer = torch.optim.AdamW(
     model.parameters(),
     lr=CFG.LEARNING_RATE,
+    weight_decay= 0.01, # 0.01
 )
 
 for iter in range(CFG.MAX_ITERS):

@@ -90,13 +90,17 @@ class FeedForwardNetwork_SwiGLU(nn.Module):
 
         self.up = nn.Linear(dim_ff, hidden_dim, bias=False)
         self.down = nn.Linear(hidden_dim, dim_ff, bias=False)
+
+        self.dropout = nn.Dropout(CFG.DROPOUT)
     
 
     def forward(self, x):
         a = self.up(x)
         b = self.gate(x)
         x = a * b
-        return self.down(x)
+        x = self.down(x)
+        
+        return self.dropout(x)
 
 
 class Block(nn.Module):
