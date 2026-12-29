@@ -16,4 +16,4 @@ class CFG:
     N_EMBED = 384 # TO
     N_HEAD = 6
     N_LAYER = 6
-    DROPOUT = 0.2
+    DROPOUT = 0.3
