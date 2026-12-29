@@ -72,32 +72,36 @@ class VectorizedMultiHeadAttention(nn.Module):
 
 
 
-class FeedForwardNetwork_SwiGLU(nn.Module):
-    """
-        FeedForwardNetwork:
-            * SwiGLU интерпретация
-    """
-
-    def __init__(self):
+class GatedFeedForward(nn.Module):
+    def __init__(self, variant="swiglu"):
         super().__init__()
+
         dim_ff = CFG.N_EMBED
+
         hidden_dim = 8 * dim_ff // 3
 
-        self.gate = nn.Sequential(
-            nn.Linear(dim_ff, hidden_dim, bias=False),
-            nn.SiLU()
-        )
+        activations = {
+            "bilinear": nn.Identity(),
+            "glu": nn.Sigmoid(),
+            "reglu": nn.ReLU(),
+            "geglu": nn.GELU(),
+            "swiglu": nn.SiLU(),
+        }
 
+        self.activations = activations[variant]
+
+        self.gate = nn.Linear(dim_ff, hidden_dim, bias=False)
         self.up = nn.Linear(dim_ff, hidden_dim, bias=False)
         self.down = nn.Linear(hidden_dim, dim_ff, bias=False)
 
         self.dropout = nn.Dropout(CFG.DROPOUT)
-    
 
     def forward(self, x):
-        a = self.up(x)
-        b = self.gate(x)
-        x = a * b
+        gate = self.activations(self.gate(x))
+
+        up = self.up(x)
+
+        x = gate * up
         x = self.down(x)
         
         return self.dropout(x)
@@ -114,7 +118,11 @@ class Block(nn.Module):
         assert CFG.N_EMBED % CFG.N_HEAD == 0
 
         self.vmhsa = VectorizedMultiHeadAttention()
-        self.ffwd = FeedForwardNetwork_SwiGLU()
+        
+        self.ffwd = GatedFeedForward(
+            variant="swiglu" #TODO: check variants from comments
+        )
+        
         self.ln_1 = nn.LayerNorm(CFG.N_EMBED)
         self.ln_2 = nn.LayerNorm(CFG.N_EMBED)
 
@@ -124,7 +132,7 @@ class Block(nn.Module):
         return x
 
 
-class BigramModelV10_swiglu(nn.Module):
+class BigramModelV10_GLU(nn.Module):
     """
         Version 9:
             * 

@@ -13,6 +13,7 @@ from config import CFG
 
 from v1_vec_mhsa.bigram_model_v9 import BigramModelV9
 from v2_glu.bigram_model_v10_swiglu import BigramModelV10_swiglu
+from v2_glu.bigram_model_v10_glu_diffs import BigramModelV10_GLU
 
 
 torch.manual_seed(1337)
@@ -27,7 +28,7 @@ torch.manual_seed(1337)
 run_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 writer = SummaryWriter(
     #log_dir=f"runs/BigramModelV9_without_ResNetConnections/{run_name}",
-    log_dir=f"runs/BigramModelV10_swiglu_Dropout_03_weight_decay_01/{run_name}",
+    log_dir=f"runs/BigramModelV10_GLU/{run_name}",
     flush_secs=10
 )
 
@@ -86,8 +87,8 @@ def estimate_loss():
     return out
 
 
-model = BigramModelV10_swiglu(vocab_size).to(CFG.DEVICE)
-
+#model = BigramModelV10_swiglu(vocab_size).to(CFG.DEVICE)
+model = BigramModelV10_GLU(vocab_size).to(CFG.DEVICE)
 # create optimizer
 optimizer = torch.optim.AdamW(
     model.parameters(),
