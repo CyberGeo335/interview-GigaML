@@ -1,0 +1,2 @@
+allow_patterns: "sample/10BT/*.parquet"
+local_dir: "/home/retro0/CyberSpace/programming/prj/llm/interview-GigaML/self_learn/data/data_pretrain"

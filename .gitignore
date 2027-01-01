@@ -13,6 +13,10 @@ venv/
 .env.*
 !.env.example
 
+# Tokenized data
+/self_learn/data/data_tiktoken/
+/self_learn/data/data_pretrain/
+
 # Training outputs
 *.pt
 *.pth

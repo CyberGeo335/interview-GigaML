@@ -13,7 +13,7 @@ class CFG:
     EVAL_INTERVAL = 500
     LEARNING_RATE = 3e-4
     DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
-    EVAL_ITERS = 20 # 200
+    EVAL_ITERS = 200 # 200
     N_EMBED = 384 # TO
     N_HEAD = 6
     N_LAYER = 6
